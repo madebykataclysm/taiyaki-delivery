@@ -1,6 +1,8 @@
 extends StaticBody3D
 
+@onready var box: CanvasLayer = $"../Dialogue"
 @export var conversations: Array[Conversation]
+var current: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,4 +13,9 @@ func _process(delta: float) -> void:
 	pass
 
 func interact():
-	print("hello! this works!")
+	if conversations.is_empty():
+		return
+	
+	box.start(conversations[current])
+	if current < conversations.size() - 1:
+		current += 1

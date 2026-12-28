@@ -8,6 +8,7 @@ var locked = true
 @export var mouse_sens: float = 0.003
 @onready var head: Node3D = $Head
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
+@onready var box = $"../Dialogue"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -32,12 +33,16 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not box.visible:
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
+	
+	if box.visible: # Stop player from moving while in dialogue
+		input_dir = Vector2.ZERO
+	
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
@@ -48,8 +53,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("interact") and raycast.is_colliding():
-		var _object = raycast.get_collider()
-		
-		if(_object.has_method("interact")):
-			_object.interact()
+	if Input.is_action_just_pressed("interact"):
+		if box.visible:
+			box.advance()
+		elif raycast.is_colliding():
+			var object = raycast.get_collider()
+			if(object.has_method("interact")):
+				object.interact()
