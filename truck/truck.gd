@@ -8,22 +8,33 @@ extends CharacterBody3D
 
 var speed := 0.0
 var steering := 0.0
+var driving = false
+var player: CharacterBody3D
 
 # camera
 var locked = true
 @export var mouse_sens: float = 0.003
 @export var height_above_road := 1.25
 
-@onready var head: Node3D = $Head
-@onready var camera: Camera3D = $Head/Camera3D
+@onready var head: Node3D = $TruckHead
+@onready var camera: Camera3D = $TruckHead/TruckCam
 @onready var steering_wheel: MeshInstance3D = $WheelHolder/SteeringWheel
 @onready var front_ray: RayCast3D = $FrontRay
 @onready var back_ray: RayCast3D = $BackRay
+@onready var exit_marker: Marker3D = $ExitMarker
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not driving:
+		return
+	
+	if event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		exit_truck()
+		return
+	
 	if event.is_action_pressed("unlock_mouse"):
 		locked = !locked
 	
@@ -43,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			steering = clamp(steering, -1.0, 1.0)
 
 func _physics_process(delta: float) -> void:
-	var input_dir := Input.get_axis("backward", "forward")
+	var input_dir := Input.get_axis("backward", "forward") if driving else 0.0
 	if input_dir > 0:
 		speed = move_toward(speed, max_speed, acceleration * delta)
 	elif input_dir < 0:
@@ -93,3 +104,18 @@ func _physics_process(delta: float) -> void:
 	 #if not Input.is_action_pressed("look"):
 		#head.rotation.y = lerp_angle(head.rotation.y, 0.0, 5.0 * delta)
 		#camera.rotation.x = lerp_angle(camera.rotation.x, 0.0, 5.0 * delta)
+
+func interact():
+	player = get_tree().get_first_node_in_group("player")
+	driving = true
+	player.hide()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	camera.make_current()
+
+func exit_truck():
+	driving = false
+	speed = 0.0
+	player.global_position = exit_marker.global_position
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	player.show()
+	player.get_node("Head/Camera3D").make_current()

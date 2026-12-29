@@ -8,6 +8,7 @@ var locked = true
 @onready var head: Node3D = $Head
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
 @onready var box = $"../Dialogue"
+@onready var prompt = $"../HUD/Interact"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -25,6 +26,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sens)
 		head.rotate_x(-event.relative.y * mouse_sens)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90.0), deg_to_rad(90.0))
+	
+	if Input.is_action_just_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		if box.visible:
+			box.advance()
+		elif raycast.is_colliding():
+			var object = raycast.get_collider()
+			if(object.has_method("interact")):
+				prompt.hide()
+				object.interact()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -52,10 +63,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("interact"):
-		if box.visible:
-			box.advance()
-		elif raycast.is_colliding():
-			var object = raycast.get_collider()
-			if(object.has_method("interact")):
-				object.interact()
+	var target = raycast.get_collider()
+	
+	prompt.visible = not box.visible and target != null and target.has_method("interact")

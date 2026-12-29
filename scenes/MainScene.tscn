@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://0ruie6wy2lef" path="res://dialogue/conversation.gd" id="3_ygjfp"]
 [ext_resource type="Script" uid="uid://cfnddrwtux4tj" path="res://dialogue/choice.gd" id="4_1wiy7"]
 [ext_resource type="Script" uid="uid://dw3y2l76islme" path="res://dialogue/line.gd" id="5_u1u68"]
+[ext_resource type="Script" uid="uid://ytmbui0pvd0t" path="res://truck/truck.gd" id="6_1wiy7"]
 [ext_resource type="Script" uid="uid://bqi6d1xlybwtr" path="res://dialogue/dialogue.gd" id="6_x537r"]
+[ext_resource type="Script" uid="uid://cqf14aivrh3a5" path="res://scenes/hud.gd" id="8_u1u68"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1305s"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -104,7 +106,20 @@ metadata/_custom_type_script = "uid://0ruie6wy2lef"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a814b"]
 
-[node name="Node3D" type="Node3D" unique_id=1280343961]
+[sub_resource type="BoxMesh" id="BoxMesh_u1u68"]
+size = Vector3(2.5, 2.5, 7.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x537r"]
+points = PackedVector3Array(1.25, 1.25, 3.7499995, 1.25, -1.25, 3.7499995, 1.25, 1.25, -3.75, -1.25, 1.25, 3.7499995, -1.25, -1.25, 3.7499995, 1.25, -1.25, -3.75, -1.25, 1.25, -3.75, -1.25, -1.25, -3.75)
+
+[sub_resource type="TorusMesh" id="TorusMesh_cfq0f"]
+inner_radius = 0.437
+outer_radius = 0.27
+
+[sub_resource type="BoxMesh" id="BoxMesh_pjux3"]
+size = Vector3(0.5783203, 0.03, 0.05)
+
+[node name="MainScene" type="Node3D" unique_id=1280343961]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=801371655]
 environment = SubResource("Environment_x4av3")
@@ -121,7 +136,7 @@ mesh = SubResource("BoxMesh_d1a4h")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Baseplate" unique_id=906282835]
 shape = SubResource("BoxShape3D_1305s")
 
-[node name="Player" parent="." unique_id=774326875 instance=ExtResource("1_ygjfp")]
+[node name="Player" parent="." unique_id=774326875 groups=["player"] instance=ExtResource("1_ygjfp")]
 
 [node name="NPC" type="StaticBody3D" parent="." unique_id=1438067418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
@@ -134,6 +149,49 @@ mesh = SubResource("CapsuleMesh_rpqi1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NPC" unique_id=1440580044]
 shape = SubResource("CapsuleShape3D_a814b")
+
+[node name="Truck" type="CharacterBody3D" parent="." unique_id=74060435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.426075, 0.75, -0.92102146)
+collision_layer = 3
+script = ExtResource("6_1wiy7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck" unique_id=1988587040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.25)
+mesh = SubResource("BoxMesh_u1u68")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck" unique_id=875109837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.25)
+shape = SubResource("ConvexPolygonShape3D_x537r")
+
+[node name="TruckHead" type="Node3D" parent="Truck" unique_id=178545229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67517984, 1.2638478, -2.39045)
+
+[node name="TruckCam" type="Camera3D" parent="Truck/TruckHead" unique_id=398968972]
+
+[node name="WheelHolder" type="Node3D" parent="Truck" unique_id=1435789340]
+transform = Transform3D(1, 0, 0, 0, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, -0.675, 0.6626935, -3.388359)
+
+[node name="SteeringWheel" type="MeshInstance3D" parent="Truck/WheelHolder" unique_id=77677382]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_cfq0f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/WheelHolder/SteeringWheel" unique_id=1501882572]
+mesh = SubResource("BoxMesh_pjux3")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Truck/WheelHolder/SteeringWheel" unique_id=391115390]
+transform = Transform3D(-2.5852655e-08, 0, -1, 5.9604645e-08, 1, -8.881784e-16, 0.59143984, 0, -4.371139e-08, 0, 0.004200697, 0.15152574)
+mesh = SubResource("BoxMesh_pjux3")
+
+[node name="FrontRay" type="RayCast3D" parent="Truck" unique_id=1820150407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4)
+target_position = Vector3(0, -3, 0)
+
+[node name="BackRay" type="RayCast3D" parent="Truck" unique_id=1565182668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.8)
+target_position = Vector3(0, -3, 0)
+
+[node name="ExitMarker" type="Marker3D" parent="Truck" unique_id=1610767923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -1.5)
 
 [node name="Dialogue" type="CanvasLayer" parent="." unique_id=1700064233]
 script = ExtResource("6_x537r")
@@ -177,3 +235,19 @@ autowrap_mode = 2
 
 [node name="ChoiceList" type="VBoxContainer" parent="Dialogue/Panel/MarginContainer/VBoxContainer" unique_id=2065338119]
 layout_mode = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=391669035]
+script = ExtResource("8_u1u68")
+
+[node name="Interact" type="RichTextLabel" parent="HUD" unique_id=132050110]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 15.0
+offset_right = 100.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "'E' to Interact"
+fit_content = true

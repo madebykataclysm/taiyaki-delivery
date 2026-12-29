@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2wu2644fgwrj"]
 
-[ext_resource type="Script" uid="uid://ytmbui0pvd0t" path="res://scenes/truck.gd" id="1_1upsr"]
+[ext_resource type="Script" uid="uid://ytmbui0pvd0t" path="res://truck/truck.gd" id="1_1upsr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_84iu2"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -68,10 +68,10 @@ mesh = SubResource("BoxMesh_n6e7l")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.25)
 shape = SubResource("ConvexPolygonShape3D_84iu2")
 
-[node name="Head" type="Node3D" parent="Truck" unique_id=538823953]
+[node name="TruckHead" type="Node3D" parent="Truck" unique_id=538823953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67517984, 1.2638478, -2.39045)
 
-[node name="Camera3D" type="Camera3D" parent="Truck/Head" unique_id=1605087007]
+[node name="TruckCam" type="Camera3D" parent="Truck/TruckHead" unique_id=1605087007]
 
 [node name="WheelHolder" type="Node3D" parent="Truck" unique_id=170824135]
 transform = Transform3D(1, 0, 0, 0, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, -0.675, 0.6626935, -3.388359)
@@ -96,7 +96,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.8)
 target_position = Vector3(0, -3, 0)
 
 [node name="Ramp" type="StaticBody3D" parent="." unique_id=824051027]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, -3.1265488, 2.808384, -12.014934)
+transform = Transform3D(1, 0, 0, 0, 0.6491136, -0.76069164, 0, 0.76069164, 0.6491136, -3.1265488, 2.808384, -12.014934)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp" unique_id=1125998310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
