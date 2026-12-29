@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://ca75mr3nkv0wb"]
 
-[ext_resource type="Script" uid="uid://dbua2be2urja7" path="res://player/player.gd" id="1_ygjfp"]
+[ext_resource type="PackedScene" uid="uid://bwou4jutadl0p" path="res://player/player.tscn" id="1_ygjfp"]
 [ext_resource type="Script" uid="uid://cv3fnuiil31ne" path="res://npc/npc.gd" id="2_ygjfp"]
-[ext_resource type="Script" uid="uid://0ruie6wy2lef" path="res://dialogue/conversation.gd" id="3_u1u68"]
-[ext_resource type="Script" uid="uid://cfnddrwtux4tj" path="res://dialogue/choice.gd" id="4_x537r"]
-[ext_resource type="Script" uid="uid://dw3y2l76islme" path="res://dialogue/line.gd" id="5_cfq0f"]
-[ext_resource type="Script" uid="uid://bqi6d1xlybwtr" path="res://dialogue/dialogue.gd" id="6_pjux3"]
+[ext_resource type="Script" uid="uid://0ruie6wy2lef" path="res://dialogue/conversation.gd" id="3_ygjfp"]
+[ext_resource type="Script" uid="uid://cfnddrwtux4tj" path="res://dialogue/choice.gd" id="4_1wiy7"]
+[ext_resource type="Script" uid="uid://dw3y2l76islme" path="res://dialogue/line.gd" id="5_u1u68"]
+[ext_resource type="Script" uid="uid://bqi6d1xlybwtr" path="res://dialogue/dialogue.gd" id="6_x537r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1305s"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_3mqji"]
+[sub_resource type="Sky" id="Sky_ygjfp"]
 sky_material = SubResource("ProceduralSkyMaterial_1305s")
 
 [sub_resource type="Environment" id="Environment_x4av3"]
 background_mode = 2
-sky = SubResource("Sky_3mqji")
+sky = SubResource("Sky_ygjfp")
 glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_d1a4h"]
@@ -25,88 +25,79 @@ size = Vector3(50, 1, 50)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1305s"]
 size = Vector3(50, 1, 50)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_1305s"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rpqi1"]
-
-[sub_resource type="Resource" id="Resource_mctxq"]
-script = ExtResource("5_cfq0f")
+[sub_resource type="Resource" id="Resource_u1u68"]
+script = ExtResource("5_u1u68")
 speaker = "NPC"
-text = "what?"
+text = "what"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
-[sub_resource type="Resource" id="Resource_nm5af"]
-script = ExtResource("5_cfq0f")
+[sub_resource type="Resource" id="Resource_x537r"]
+script = ExtResource("5_u1u68")
 speaker = "You"
-text = "uhh bye i mean"
+text = "oops i mean bye"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
-[sub_resource type="Resource" id="Resource_5crlr"]
-script = ExtResource("3_u1u68")
-lines = Array[ExtResource("5_cfq0f")]([SubResource("Resource_mctxq"), SubResource("Resource_nm5af")])
-metadata/_custom_type_script = "uid://0ruie6wy2lef"
-
-[sub_resource type="Resource" id="Resource_a814b"]
-script = ExtResource("4_x537r")
-text = "say hello"
-next = SubResource("Resource_5crlr")
-metadata/_custom_type_script = "uid://cfnddrwtux4tj"
-
-[sub_resource type="Resource" id="Resource_torvr"]
-script = ExtResource("3_u1u68")
+[sub_resource type="Resource" id="Resource_1wiy7"]
+script = ExtResource("3_ygjfp")
+lines = Array[ExtResource("5_u1u68")]([SubResource("Resource_u1u68"), SubResource("Resource_x537r")])
 metadata/_custom_type_script = "uid://0ruie6wy2lef"
 
 [sub_resource type="Resource" id="Resource_hbc2u"]
-script = ExtResource("4_x537r")
+script = ExtResource("4_1wiy7")
+text = "say hello"
+next = SubResource("Resource_1wiy7")
+metadata/_custom_type_script = "uid://cfnddrwtux4tj"
+
+[sub_resource type="Resource" id="Resource_a814b"]
+script = ExtResource("4_1wiy7")
 text = "say goodbye"
-next = SubResource("Resource_torvr")
 metadata/_custom_type_script = "uid://cfnddrwtux4tj"
 
 [sub_resource type="Resource" id="Resource_uxrcv"]
-script = ExtResource("5_cfq0f")
+script = ExtResource("5_u1u68")
 speaker = "NPC"
 text = "Some random text dialogue idk"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
 [sub_resource type="Resource" id="Resource_rf2cd"]
-script = ExtResource("5_cfq0f")
+script = ExtResource("5_u1u68")
 speaker = "You"
 text = "Hi ok ok ok ok"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
 [sub_resource type="Resource" id="Resource_p5x2j"]
-script = ExtResource("5_cfq0f")
+script = ExtResource("5_u1u68")
 speaker = "NPC"
 text = "Ok bye"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
 [sub_resource type="Resource" id="Resource_rpqi1"]
-script = ExtResource("3_u1u68")
-lines = Array[ExtResource("5_cfq0f")]([SubResource("Resource_uxrcv"), SubResource("Resource_rf2cd"), SubResource("Resource_p5x2j")])
-choices = Array[ExtResource("4_x537r")]([SubResource("Resource_a814b"), SubResource("Resource_hbc2u")])
+script = ExtResource("3_ygjfp")
+lines = Array[ExtResource("5_u1u68")]([SubResource("Resource_uxrcv"), SubResource("Resource_rf2cd"), SubResource("Resource_p5x2j")])
+choices = Array[ExtResource("4_1wiy7")]([SubResource("Resource_hbc2u"), SubResource("Resource_a814b")])
 metadata/_custom_type_script = "uid://0ruie6wy2lef"
 
 [sub_resource type="Resource" id="Resource_yvb8b"]
-script = ExtResource("5_cfq0f")
+script = ExtResource("5_u1u68")
 speaker = "NPC"
 text = "hi again how are you"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
 [sub_resource type="Resource" id="Resource_3hf6u"]
-script = ExtResource("5_cfq0f")
+script = ExtResource("5_u1u68")
 speaker = "Player"
 text = "Very good and you?"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
 [sub_resource type="Resource" id="Resource_4mcbk"]
-script = ExtResource("5_cfq0f")
+script = ExtResource("5_u1u68")
 speaker = "NPC"
 text = "ok bye"
 metadata/_custom_type_script = "uid://dw3y2l76islme"
 
 [sub_resource type="Resource" id="Resource_8xkvn"]
-script = ExtResource("3_u1u68")
-lines = Array[ExtResource("5_cfq0f")]([SubResource("Resource_yvb8b"), SubResource("Resource_3hf6u"), SubResource("Resource_4mcbk")])
+script = ExtResource("3_ygjfp")
+lines = Array[ExtResource("5_u1u68")]([SubResource("Resource_yvb8b"), SubResource("Resource_3hf6u"), SubResource("Resource_4mcbk")])
 metadata/_custom_type_script = "uid://0ruie6wy2lef"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqi1"]
@@ -130,30 +121,12 @@ mesh = SubResource("BoxMesh_d1a4h")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Baseplate" unique_id=906282835]
 shape = SubResource("BoxShape3D_1305s")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=2123120151]
-collision_mask = 3
-script = ExtResource("1_ygjfp")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1358911408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-mesh = SubResource("CapsuleMesh_1305s")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=767286992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("CapsuleShape3D_rpqi1")
-
-[node name="Head" type="Node3D" parent="Player" unique_id=1557684143]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-
-[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=240174479]
-
-[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=123548090]
-target_position = Vector3(0, 0, -4)
+[node name="Player" parent="." unique_id=774326875 instance=ExtResource("1_ygjfp")]
 
 [node name="NPC" type="StaticBody3D" parent="." unique_id=1438067418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
 script = ExtResource("2_ygjfp")
-conversations = Array[ExtResource("3_u1u68")]([SubResource("Resource_rpqi1"), SubResource("Resource_8xkvn")])
+conversations = Array[ExtResource("3_ygjfp")]([SubResource("Resource_rpqi1"), SubResource("Resource_8xkvn")])
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NPC" unique_id=1441146956]
 layers = 2
@@ -163,7 +136,7 @@ mesh = SubResource("CapsuleMesh_rpqi1")
 shape = SubResource("CapsuleShape3D_a814b")
 
 [node name="Dialogue" type="CanvasLayer" parent="." unique_id=1700064233]
-script = ExtResource("6_pjux3")
+script = ExtResource("6_x537r")
 
 [node name="Panel" type="Panel" parent="Dialogue" unique_id=288703342]
 custom_minimum_size = Vector2(0, 150)
