@@ -15,15 +15,16 @@ sky = SubResource("Sky_3mqji")
 glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_vee8x"]
-size = Vector3(50, 1, 50)
+size = Vector3(100, 1, 100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_53ge6"]
 size = Vector3(50, 1, 50)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n6e7l"]
-size = Vector3(1, 1, 1.4921875)
+size = Vector3(2.5, 2.5, 7.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1upsr"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_84iu2"]
+points = PackedVector3Array(1.25, 1.25, 3.7499995, 1.25, -1.25, 3.7499995, 1.25, 1.25, -3.75, -1.25, 1.25, 3.7499995, -1.25, -1.25, 3.7499995, 1.25, -1.25, -3.75, -1.25, 1.25, -3.75, -1.25, -1.25, -3.75)
 
 [sub_resource type="TorusMesh" id="TorusMesh_1upsr"]
 inner_radius = 0.437
@@ -48,7 +49,6 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="Baseplate" type="StaticBody3D" parent="." unique_id=399414034]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Baseplate" unique_id=320469846]
 mesh = SubResource("BoxMesh_vee8x")
@@ -57,15 +57,16 @@ mesh = SubResource("BoxMesh_vee8x")
 shape = SubResource("BoxShape3D_53ge6")
 
 [node name="Truck" type="CharacterBody3D" parent="." unique_id=533668066]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 script = ExtResource("1_1upsr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Truck" unique_id=431335965]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 5, 0, 0.75, 1.2304688)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.25)
 mesh = SubResource("BoxMesh_n6e7l")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck" unique_id=1373984645]
-shape = SubResource("BoxShape3D_1upsr")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck" unique_id=538414657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.25)
+shape = SubResource("ConvexPolygonShape3D_84iu2")
 
 [node name="Head" type="Node3D" parent="Truck" unique_id=538823953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67517984, 1.2638478, -2.39045)
@@ -86,12 +87,16 @@ mesh = SubResource("BoxMesh_1upsr")
 transform = Transform3D(-2.5852655e-08, 0, -1, 5.9604645e-08, 1, -8.881784e-16, 0.59143984, 0, -4.371139e-08, 0, 0.004200697, 0.15152574)
 mesh = SubResource("BoxMesh_1upsr")
 
-[node name="RayCast3D" type="RayCast3D" parent="Truck" unique_id=1943988349]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+[node name="FrontRay" type="RayCast3D" parent="Truck" unique_id=1943988349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4)
+target_position = Vector3(0, -3, 0)
+
+[node name="BackRay" type="RayCast3D" parent="Truck" unique_id=1933944018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.8)
 target_position = Vector3(0, -3, 0)
 
 [node name="Ramp" type="StaticBody3D" parent="." unique_id=824051027]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, -3.1265488, 3.3079343, -12.014934)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, -3.1265488, 2.808384, -12.014934)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp" unique_id=1125998310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)

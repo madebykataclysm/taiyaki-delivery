@@ -12,10 +12,13 @@ var steering := 0.0
 # camera
 var locked = true
 @export var mouse_sens: float = 0.003
+@export var height_above_road := 1.25
+
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var steering_wheel: MeshInstance3D = $WheelHolder/SteeringWheel
-@onready var raycast: RayCast3D = $RayCast3D
+@onready var front_ray: RayCast3D = $FrontRay
+@onready var back_ray: RayCast3D = $BackRay
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -40,21 +43,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			steering = clamp(steering, -1.0, 1.0)
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-		
-	var angled_up := Vector3.UP
-	if raycast.is_colliding():
-		angled_up = raycast.get_collision_normal()
-	print(angled_up)
-	
-	var current_up := global_transform.basis.y
-	var tilt := Quaternion(current_up, angled_up)
-	var angled_basis := Basis(tilt) * global_transform.basis
-	global_transform.basis = global_transform.basis.slerp(angled_basis, 8.0 * delta).orthonormalized()
-	
-	rotate_object_local(Vector3.UP, steering * turn_speed * (speed / max_speed) * delta)
-	
 	var input_dir := Input.get_axis("backward", "forward")
 	if input_dir > 0:
 		speed = move_toward(speed, max_speed, acceleration * delta)
@@ -63,9 +51,40 @@ func _physics_process(delta: float) -> void:
 	else:
 		speed = move_toward(speed, 0.0, drag * delta)
 	
-	var forward := -transform.basis.z
-	velocity.x = forward.x * speed
-	velocity.z = forward.z * speed
+	var angled_up := Vector3.UP #direction out of the road
+	var road_point := Vector3.ZERO #point on the road directly under truck
+	var on_ground := true
+	
+	if front_ray.is_colliding() and back_ray.is_colliding():
+		var front := front_ray.get_collision_point()
+		var back := back_ray.get_collision_point()
+		angled_up = global_transform.basis.x.cross((front - back).normalized()).normalized()
+		road_point = (front + back) / 2.0
+	elif front_ray.is_colliding():
+		angled_up = front_ray.get_collision_normal()
+		road_point = front_ray.get_collision_point()
+	elif back_ray.is_colliding():
+		angled_up = back_ray.get_collision_normal()
+		road_point = back_ray.get_collision_point()
+	else:
+		on_ground = false
+	
+	var tilt := Quaternion(global_transform.basis.y, angled_up)
+	var angled_basis := Basis(tilt) * global_transform.basis
+	global_transform.basis = global_transform.basis.slerp(angled_basis, 8.0 * delta).orthonormalized()
+	rotate_object_local(Vector3.UP, steering * turn_speed * (speed / max_speed) * delta)
+	
+	var forward := -global_transform.basis.z
+	if on_ground:
+		up_direction = angled_up
+		var target := road_point + angled_up * height_above_road
+		var height_error := (target - global_position).dot(angled_up)
+		velocity = forward * speed + angled_up * height_error * 10.0
+	else:
+		up_direction = Vector3.UP
+		velocity.x = forward.x * speed
+		velocity.z = forward.z * speed
+		velocity += get_gravity() * delta
 	
 	move_and_slide()
 	
