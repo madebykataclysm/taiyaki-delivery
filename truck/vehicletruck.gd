@@ -20,16 +20,17 @@ var locked := true
 @onready var camera: Camera3D = $Cab/TruckHead/TruckCam
 @onready var steering_wheel: MeshInstance3D = $Cab/WheelHolder/SteeringWheel
 @onready var exit_ray: RayCast3D = $Cab/ExitMarker/ExitRay
+@onready var load_zone: Area3D = $LoadZone
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	can_sleep = false
 	if get_tree().get_first_node_in_group("player") == null: # for testing purposes
 		driving = true
 		camera.make_current()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	for node in find_children("*", "Node3D"):
-		print(get_path_to(node), "  pos: ", node.position, "  rot: ", node.rotation_degrees)
+	else:
+		player = get_tree().get_first_node_in_group("player")
+	can_sleep = false
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if not driving:
@@ -38,7 +39,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		exit_ray.force_raycast_update()
-		if exit_ray.is_colliding():
+		var can_exit := linear_velocity.length() < 0.5 and global_transform.basis.y.y > 0.9
+		if exit_ray.is_colliding() and can_exit:
 			exit_truck(exit_ray.get_collision_point())
 		return
 	
@@ -82,7 +84,14 @@ func _physics_process(delta: float) -> void:
 	steering_wheel.rotation.y = wheel_input * deg_to_rad(135.0)
 
 func interact():
-	player = get_tree().get_first_node_in_group("player")
+	if not can_enter():
+		return
+	
+	for item in load_zone.get_overlapping_bodies():
+		if item.is_in_group("grabbable"):
+			item.freeze = true
+			item.reparent(load_zone)
+	
 	driving = true
 	player.hide()
 	player.process_mode = Node.PROCESS_MODE_DISABLED
@@ -94,3 +103,6 @@ func exit_truck(exit_pos: Vector3):
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	player.show()
 	player.get_node("Head/Camera3D").make_current()
+
+func can_enter() -> bool:
+	return player != null and to_local(player.global_position).z > 1.25 and to_local(player.global_position).x > 1.0

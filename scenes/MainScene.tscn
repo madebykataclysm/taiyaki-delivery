@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cqf14aivrh3a5" path="res://ui/hud.gd" id="8_u1u68"]
 [ext_resource type="Script" uid="uid://cruvrgbgnsvbi" path="res://truck/vehicletruck.gd" id="8_x537r"]
 [ext_resource type="Script" uid="uid://dvwtmeoq73fv0" path="res://scenes/package.gd" id="9_x537r"]
+[ext_resource type="Script" uid="uid://ycj1ucnxqevs" path="res://scenes/drop_zone.gd" id="10_cfq0f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1305s"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -113,12 +114,6 @@ size = Vector3(6, 0.5, 15)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cfq0f"]
 points = PackedVector3Array(3, 0.25, 7.499999, 3, -0.25, 7.499999, 3, 0.25, -7.5, -3, 0.25, 7.499999, -3, -0.25, 7.499999, 3, -0.25, -7.5, -3, 0.25, -7.5, -3, -0.25, -7.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cfq0f"]
-size = Vector3(2.5, 2.5, 7.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pjux3"]
-size = Vector3(2.5, 2.5, 7.5)
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_o3jky"]
 top_radius = 0.6
 bottom_radius = 0.6
@@ -130,6 +125,27 @@ outer_radius = 0.27
 
 [sub_resource type="BoxMesh" id="BoxMesh_08o8g"]
 size = Vector3(0.5783203, 0.03, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cfq0f"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pjux3"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3jky"]
+size = Vector3(2.5, 0.15, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kp0ql"]
+size = Vector3(2.5, 0.15, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0cxu4"]
+size = Vector3(0.15, 2.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xnxdc"]
+size = Vector3(0.15, 2.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfq0f"]
+size = Vector3(2.2, 2.2, 4.99)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slri0"]
 
@@ -238,6 +254,15 @@ data = PackedVector3Array(-0.0071, 0.0071, 0.089999996, 0.0071, 0.0071, 0.089999
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x537r"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_pjux3"]
+size = Vector3(5, 0.125, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x537r"]
+albedo_color = Color(1.347661e-06, 0.64407766, 0.90252674, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o3jky"]
+size = Vector3(5, 3, 5)
+
 [node name="MainScene" type="Node3D" unique_id=1280343961]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=801371655]
@@ -341,20 +366,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
 shape = SubResource("ConvexPolygonShape3D_cfq0f")
 
 [node name="Truck" type="VehicleBody3D" parent="." unique_id=899071798]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.447195, 3, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.447, 1, 0)
 collision_layer = 3
 mass = 2000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, -0.5, 0)
 script = ExtResource("8_x537r")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck" unique_id=707209158]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-mesh = SubResource("BoxMesh_cfq0f")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck" unique_id=1044401726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_pjux3")
 
 [node name="FrontLeft" type="VehicleWheel3D" parent="Truck" unique_id=1301328889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 2.5)
@@ -432,6 +449,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.5, -2.5)
 [node name="ExitRay" type="RayCast3D" parent="Truck/Cab/ExitMarker" unique_id=937283143]
 target_position = Vector3(0, -4, 0)
 
+[node name="Front" type="MeshInstance3D" parent="Truck" unique_id=1278048599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 2.5)
+mesh = SubResource("BoxMesh_cfq0f")
+
+[node name="FrontCollision" type="CollisionShape3D" parent="Truck" unique_id=108532529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 2.5)
+shape = SubResource("BoxShape3D_pjux3")
+
+[node name="Floor" type="MeshInstance3D" parent="Truck" unique_id=660806804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -1.25)
+mesh = SubResource("BoxMesh_o3jky")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="Truck" unique_id=1219834785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57500005, -1.25)
+shape = SubResource("BoxShape3D_kp0ql")
+
+[node name="Roof" type="MeshInstance3D" parent="Truck" unique_id=1827108275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.925, -1.25)
+mesh = SubResource("BoxMesh_o3jky")
+
+[node name="RoofCollision" type="CollisionShape3D" parent="Truck" unique_id=125376035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.925, -1.25)
+shape = SubResource("BoxShape3D_kp0ql")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Truck" unique_id=223775862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.75, -1.25)
+mesh = SubResource("BoxMesh_0cxu4")
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="Truck" unique_id=536075369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.75, -1.25)
+shape = SubResource("BoxShape3D_xnxdc")
+
+[node name="RightWall" type="MeshInstance3D" parent="Truck" unique_id=26027148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 1.75, -1.25)
+mesh = SubResource("BoxMesh_0cxu4")
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="Truck" unique_id=1731127794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 1.75, -1.25)
+shape = SubResource("BoxShape3D_xnxdc")
+
+[node name="LoadZone" type="Area3D" parent="Truck" unique_id=1399101248 groups=["load_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -1.25)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck/LoadZone" unique_id=194252343]
+shape = SubResource("BoxShape3D_cfq0f")
+
 [node name="testeden" type="Node3D" parent="." unique_id=337072368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.564337, 0.5, -5.835396)
 
@@ -462,3 +527,17 @@ mesh = SubResource("BoxMesh_u1u68")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Package" unique_id=149370883]
 shape = SubResource("BoxShape3D_x537r")
+
+[node name="DropZone" type="Area3D" parent="." unique_id=135504920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -36.939423)
+collision_mask = 4
+script = ExtResource("10_cfq0f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DropZone" unique_id=2054628223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_pjux3")
+surface_material_override/0 = SubResource("StandardMaterial3D_x537r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropZone" unique_id=133666866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_o3jky")

@@ -53,6 +53,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			var object = raycast.get_collider()
 			if object.is_in_group("grabbable"):
 				hold_item = object
+				hold_item.reparent(get_tree().current_scene)
+				hold_item.freeze = false
 				hold_distance = camera.global_position.distance_to(raycast.get_collision_point())
 				hold_item.angular_damp = 5.0
 				print("grabbed")
@@ -87,13 +89,20 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	for i in get_slide_collision_count():
+		var item := get_slide_collision(i)
+		if hold_item != null and item.get_collider() == hold_item and item.get_normal().y > 0.5:
+			release()
+	
 	var target = raycast.get_collider()
 	prompt.visible = hold_item == null and not box.visible and target != null and target.has_method("interact")
+	if target != null and target.has_method("can_enter"):
+		prompt.visible = prompt.visible and target.can_enter()
 	
 	if hold_item != null:
 		var target_point = camera.global_position + -camera.global_transform.basis.z * hold_distance
 		var to_target = target_point - hold_item.global_position
-		if to_target.length() > 2.0:
+		if to_target.length() > hold_distance + 2.0:
 			release()
 		else:
 			hold_item.linear_velocity = (to_target * hold_strength).limit_length(10.0)

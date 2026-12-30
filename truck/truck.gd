@@ -104,9 +104,6 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if front_ray.is_colliding():
-		print("height: ", global_position.y - road_point.y, "  setting: ", height_above_road, "  road y: ", road_point.y, "  hit: ", front_ray.get_collider().name)
-	
 	steering_wheel.rotation.y = steering * deg_to_rad(135.0)
 	
 	 #if not Input.is_action_pressed("look"):
