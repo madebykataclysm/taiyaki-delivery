@@ -4,11 +4,17 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 var locked = true
-@export var mouse_sens: float = 0.003
+@export var mouse_sens := 0.003
+@export var hold_strength := 10.0
+
 @onready var head: Node3D = $Head
+@onready var camera: Node3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
 @onready var box = $"../Dialogue"
 @onready var prompt = $"../HUD/Interact"
+@onready var hold_marker = $HoldMarker 
+var hold_item: RigidBody3D = null
+var hold_distance: float
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -27,24 +33,42 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotate_x(-event.relative.y * mouse_sens)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90.0), deg_to_rad(90.0))
 	
-	if Input.is_action_just_pressed("interact"):
+	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		if box.visible:
 			box.advance()
-		elif raycast.is_colliding():
+		#elif hold_item:
+		#	hold_item.drop()
+		#	hold_item = null
+		elif raycast.is_colliding() and hold_item == null:
 			var object = raycast.get_collider()
-			if(object.has_method("interact")):
+			if object.has_method("interact"):
 				prompt.hide()
 				object.interact()
-
+	
+	if event.is_action_pressed("grab"):
+		if box.visible:
+			return
+		elif raycast.is_colliding():
+			var object = raycast.get_collider()
+			if object.is_in_group("grabbable"):
+				hold_item = object
+				hold_distance = camera.global_position.distance_to(raycast.get_collision_point())
+				hold_item.angular_damp = 5.0
+				print("grabbed")
+	
+	if event.is_action_released("grab"):
+		if hold_item != null:
+			release()
+				
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor() and not box.visible:
-		velocity.y = JUMP_VELOCITY
+	#if Input.is_action_just_pressed("jump") and is_on_floor() and not box.visible:
+	#	velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -64,5 +88,21 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	var target = raycast.get_collider()
+	prompt.visible = hold_item == null and not box.visible and target != null and target.has_method("interact")
 	
-	prompt.visible = not box.visible and target != null and target.has_method("interact")
+	if hold_item != null:
+		var target_point = camera.global_position + -camera.global_transform.basis.z * hold_distance
+		var to_target = target_point - hold_item.global_position
+		if to_target.length() > 2.0:
+			release()
+		else:
+			hold_item.linear_velocity = (to_target * hold_strength).limit_length(10.0)
+
+func pick_up(item: RigidBody3D):
+	hold_item = item
+	item.hold(hold_marker)
+
+func release():
+	hold_item.angular_damp = 0.0
+	hold_item = null
+	print("released")

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://x38ypcmm14nw"]
+
+[ext_resource type="PackedScene" uid="uid://y23bfjaochn5" path="res://assets/testeden.fbx" id="1_w8i8n"]
+
+[node name="testeden" unique_id=337072368 instance=ExtResource("1_w8i8n")]

@@ -26,3 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1543204421]
 target_position = Vector3(0, 0, -3)
+collision_mask = 5
+
+[node name="HoldMarker" type="Marker3D" parent="." unique_id=1036555525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0443908, -1.2389126)
