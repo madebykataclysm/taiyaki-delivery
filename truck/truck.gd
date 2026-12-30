@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var acceleration := 4.0
 @export var drag := 3.0
 @export var turn_speed := 1.0
+@export var height_above_road := 1.25
 
 var speed := 0.0
 var steering := 0.0
@@ -14,7 +15,6 @@ var player: CharacterBody3D
 # camera
 var locked = true
 @export var mouse_sens: float = 0.003
-@export var height_above_road := 1.25
 
 @onready var head: Node3D = $TruckHead
 @onready var camera: Camera3D = $TruckHead/TruckCam

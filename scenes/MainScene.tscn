@@ -5,9 +5,9 @@
 [ext_resource type="Script" uid="uid://0ruie6wy2lef" path="res://dialogue/conversation.gd" id="3_ygjfp"]
 [ext_resource type="Script" uid="uid://cfnddrwtux4tj" path="res://dialogue/choice.gd" id="4_1wiy7"]
 [ext_resource type="Script" uid="uid://dw3y2l76islme" path="res://dialogue/line.gd" id="5_u1u68"]
-[ext_resource type="Script" uid="uid://ytmbui0pvd0t" path="res://truck/truck.gd" id="6_1wiy7"]
 [ext_resource type="Script" uid="uid://bqi6d1xlybwtr" path="res://dialogue/dialogue.gd" id="6_x537r"]
 [ext_resource type="Script" uid="uid://cqf14aivrh3a5" path="res://ui/hud.gd" id="8_u1u68"]
+[ext_resource type="Script" uid="uid://cruvrgbgnsvbi" path="res://truck/vehicletruck.gd" id="8_x537r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1305s"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,10 +22,10 @@ sky = SubResource("Sky_ygjfp")
 glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_d1a4h"]
-size = Vector3(50, 1, 50)
+size = Vector3(1000, 1, 1000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1305s"]
-size = Vector3(50, 1, 50)
+size = Vector3(1000, 1, 1000)
 
 [sub_resource type="Resource" id="Resource_u1u68"]
 script = ExtResource("5_u1u68")
@@ -106,24 +106,29 @@ metadata/_custom_type_script = "uid://0ruie6wy2lef"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a814b"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_u1u68"]
-size = Vector3(2.5, 2.5, 7.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_u1u68"]
-size = Vector3(2.5, 1.75, 7.5)
-
-[sub_resource type="TorusMesh" id="TorusMesh_cfq0f"]
-inner_radius = 0.437
-outer_radius = 0.27
-
-[sub_resource type="BoxMesh" id="BoxMesh_pjux3"]
-size = Vector3(0.5783203, 0.03, 0.05)
-
 [sub_resource type="BoxMesh" id="BoxMesh_x537r"]
 size = Vector3(6, 0.5, 15)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cfq0f"]
 points = PackedVector3Array(3, 0.25, 7.499999, 3, -0.25, 7.499999, 3, 0.25, -7.5, -3, 0.25, 7.499999, -3, -0.25, 7.499999, 3, -0.25, -7.5, -3, 0.25, -7.5, -3, -0.25, -7.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cfq0f"]
+size = Vector3(2.5, 2.5, 7.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pjux3"]
+size = Vector3(2.5, 2.5, 7.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o3jky"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_kp0ql"]
+inner_radius = 0.437
+outer_radius = 0.27
+
+[sub_resource type="BoxMesh" id="BoxMesh_08o8g"]
+size = Vector3(0.5783203, 0.03, 0.05)
 
 [node name="MainScene" type="Node3D" unique_id=1280343961]
 
@@ -155,52 +160,6 @@ mesh = SubResource("CapsuleMesh_rpqi1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NPC" unique_id=1440580044]
 shape = SubResource("CapsuleShape3D_a814b")
-
-[node name="Truck" type="CharacterBody3D" parent="." unique_id=74060435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.426, 1.75, -0.921)
-collision_layer = 3
-script = ExtResource("6_1wiy7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck" unique_id=1988587040]
-mesh = SubResource("BoxMesh_u1u68")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck" unique_id=1197519195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
-shape = SubResource("BoxShape3D_u1u68")
-
-[node name="TruckHead" type="Node3D" parent="Truck" unique_id=178545229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67517984, 1.2638478, -2.39045)
-
-[node name="TruckCam" type="Camera3D" parent="Truck/TruckHead" unique_id=398968972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.56140065, -1.2211223)
-
-[node name="WheelHolder" type="Node3D" parent="Truck" unique_id=1435789340]
-transform = Transform3D(1, 0, 0, 0, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, -0.6750002, 0.09791732, -4.709372)
-
-[node name="SteeringWheel" type="MeshInstance3D" parent="Truck/WheelHolder" unique_id=77677382]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("TorusMesh_cfq0f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/WheelHolder/SteeringWheel" unique_id=1501882572]
-mesh = SubResource("BoxMesh_pjux3")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Truck/WheelHolder/SteeringWheel" unique_id=391115390]
-transform = Transform3D(-2.5852655e-08, 0, -1, 5.9604645e-08, 1, -8.881784e-16, 0.59143984, 0, -4.371139e-08, 0, 0.004200697, 0.15152574)
-mesh = SubResource("BoxMesh_pjux3")
-
-[node name="FrontRay" type="RayCast3D" parent="Truck" unique_id=1820150407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.6057882)
-target_position = Vector3(0, -3, 0)
-
-[node name="BackRay" type="RayCast3D" parent="Truck" unique_id=1565182668]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.482171)
-target_position = Vector3(0, -3, 0)
-
-[node name="ExitMarker" type="Marker3D" parent="Truck" unique_id=1610767923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -1.5)
-
-[node name="ExitRay" type="RayCast3D" parent="Truck/ExitMarker" unique_id=515556752]
-target_position = Vector3(0, -4, 0)
 
 [node name="Dialogue" type="CanvasLayer" parent="." unique_id=1700064233]
 script = ExtResource("6_x537r")
@@ -262,7 +221,7 @@ text = "'E' to Interact"
 fit_content = true
 
 [node name="Ramp" type="StaticBody3D" parent="." unique_id=653844813]
-transform = Transform3D(1, 0, 0, 0, 0.6491136, -0.76069164, 0, 0.76069164, 0.6491136, 8.047264, 2.808384, -12.014934)
+transform = Transform3D(1, 0, 0, 0, 0.9063079, -0.42261833, 0, 0.42261833, 0.9063079, 8.047264, 2.808384, -12.014934)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp" unique_id=681522246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
@@ -271,3 +230,94 @@ mesh = SubResource("BoxMesh_x537r")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp" unique_id=1370860116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
 shape = SubResource("ConvexPolygonShape3D_cfq0f")
+
+[node name="Truck" type="VehicleBody3D" parent="." unique_id=899071798]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.447195, 3, 0)
+mass = 2000.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.5, 0)
+script = ExtResource("8_x537r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck" unique_id=707209158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("BoxMesh_cfq0f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Truck" unique_id=1044401726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_pjux3")
+
+[node name="FrontLeft" type="VehicleWheel3D" parent="Truck" unique_id=1301328889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 2.5)
+use_as_steering = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/FrontLeft" unique_id=301765691]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="FrontRight" type="VehicleWheel3D" parent="Truck" unique_id=177325362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, 2.5)
+use_as_steering = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/FrontRight" unique_id=944191649]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="BackLeft" type="VehicleWheel3D" parent="Truck" unique_id=889606964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -2.5)
+use_as_traction = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/BackLeft" unique_id=1519740002]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="BackRight" type="VehicleWheel3D" parent="Truck" unique_id=504270196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -2.5)
+use_as_traction = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/BackRight" unique_id=1014034885]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="Cab" type="Node3D" parent="Truck" unique_id=2095791922]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="TruckHead" type="Node3D" parent="Truck/Cab" unique_id=2137198639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.3, -3.5)
+
+[node name="TruckCam" type="Camera3D" parent="Truck/Cab/TruckHead" unique_id=464200393]
+
+[node name="WheelHolder" type="Node3D" parent="Truck/Cab" unique_id=1163617588]
+transform = Transform3D(1, 0, 0, 0, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, -0.6, 1.85, -4.1)
+
+[node name="SteeringWheel" type="MeshInstance3D" parent="Truck/Cab/WheelHolder" unique_id=1996200484]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_kp0ql")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Truck/Cab/WheelHolder/SteeringWheel" unique_id=924444103]
+mesh = SubResource("BoxMesh_08o8g")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Truck/Cab/WheelHolder/SteeringWheel" unique_id=1236955335]
+transform = Transform3D(-2.5852655e-08, 0, -1, 5.9604645e-08, 1, -8.881784e-16, 0.59143984, 0, -4.371139e-08, 0, 0.004200697, 0.15152574)
+mesh = SubResource("BoxMesh_08o8g")
+
+[node name="ExitMarker" type="Marker3D" parent="Truck/Cab" unique_id=1059914812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.5, -2.5)
+
+[node name="ExitRay" type="RayCast3D" parent="Truck/Cab/ExitMarker" unique_id=937283143]
+target_position = Vector3(0, -4, 0)

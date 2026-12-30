@@ -1,0 +1,96 @@
+extends VehicleBody3D
+
+@export var max_speed := 12.0
+@export var reverse_speed := 4.0
+@export var engine_power := 4000.0
+@export var brake_power := 50.0
+@export var coast_brake := 5.0
+@export var max_steer_degrees := 25
+@export var steer_speed := 2.0
+
+var wheel_input := 0.0
+var driving := false
+var player: CharacterBody3D
+
+#camera
+var locked := true
+@export var mouse_sens : float = 0.003
+
+@onready var head: Node3D = $Cab/TruckHead
+@onready var camera: Camera3D = $Cab/TruckHead/TruckCam
+@onready var steering_wheel: MeshInstance3D = $Cab/WheelHolder/SteeringWheel
+@onready var exit_ray: RayCast3D = $Cab/ExitMarker/ExitRay
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	can_sleep = false
+	if get_tree().get_first_node_in_group("player") == null: # for testing purposes
+		driving = true
+		camera.make_current()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	for node in find_children("*", "Node3D"):
+		print(get_path_to(node), "  pos: ", node.position, "  rot: ", node.rotation_degrees)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if not driving:
+		return
+	
+	if event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		exit_ray.force_raycast_update()
+		if exit_ray.is_colliding():
+			exit_truck(exit_ray.get_collision_point())
+		return
+	
+	if event.is_action_pressed("unlock_mouse"):
+		locked = !locked
+	
+	if locked:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	if event is InputEventMouseMotion and locked:
+		if Input.is_action_pressed("look"): # right click to look around
+			head.rotate_y(-event.relative.x * mouse_sens)
+			head.rotation.y = clamp(head.rotation.y, deg_to_rad(-120.0), deg_to_rad(120.0))
+			camera.rotate_x(-event.relative.y * mouse_sens)
+			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-45.0), deg_to_rad(45.0))
+		else: # steering wheel
+			wheel_input = clamp(wheel_input - event.relative.x * mouse_sens, -1.0, 1.0)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	var input_dir := Input.get_axis("backward", "forward") if driving else 0.0
+	var forward_speed := linear_velocity.dot(global_transform.basis.z)
+	
+	engine_force = 0.0
+	brake = 0.0
+	if not driving:
+		brake = brake_power
+	elif input_dir < 0.0 and forward_speed > 0.5:
+		brake = brake_power
+	elif input_dir < 0.0 and forward_speed > -reverse_speed:
+		engine_force = input_dir * engine_power
+	elif input_dir > 0.0 and forward_speed < max_speed:
+		engine_force = input_dir * engine_power
+	elif input_dir == 0.0:
+		brake = coast_brake
+
+	var target_steer := wheel_input * deg_to_rad(max_steer_degrees)
+	steering = move_toward(steering, target_steer, steer_speed * delta)
+	steering_wheel.rotation.y = wheel_input * deg_to_rad(135.0)
+
+func interact():
+	player = get_tree().get_first_node_in_group("player")
+	driving = true
+	player.hide()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	camera.make_current()
+
+func exit_truck(exit_pos: Vector3):
+	driving = false
+	player.global_position = exit_pos
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	player.show()
+	player.get_node("Head/Camera3D").make_current()
