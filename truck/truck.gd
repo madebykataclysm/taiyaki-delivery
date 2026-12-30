@@ -22,6 +22,7 @@ var locked = true
 @onready var front_ray: RayCast3D = $FrontRay
 @onready var back_ray: RayCast3D = $BackRay
 @onready var exit_marker: Marker3D = $ExitMarker
+@onready var exit_ray: RayCast3D = $ExitMarker/ExitRay
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -32,7 +33,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
-		exit_truck()
+		exit_ray.force_raycast_update()
+		if exit_ray.is_colliding():
+			var exit_pos := exit_ray.get_collision_point()
+			exit_truck(exit_pos)
+		
 		return
 	
 	if event.is_action_pressed("unlock_mouse"):
@@ -99,6 +104,9 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	if front_ray.is_colliding():
+		print("height: ", global_position.y - road_point.y, "  setting: ", height_above_road, "  road y: ", road_point.y, "  hit: ", front_ray.get_collider().name)
+	
 	steering_wheel.rotation.y = steering * deg_to_rad(135.0)
 	
 	 #if not Input.is_action_pressed("look"):
@@ -112,10 +120,10 @@ func interact():
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	camera.make_current()
 
-func exit_truck():
+func exit_truck(exit_pos: Vector3):
 	driving = false
 	speed = 0.0
-	player.global_position = exit_marker.global_position
+	player.global_position = exit_pos
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	player.show()
 	player.get_node("Head/Camera3D").make_current()
