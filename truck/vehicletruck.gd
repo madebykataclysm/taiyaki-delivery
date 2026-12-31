@@ -11,6 +11,7 @@ extends VehicleBody3D
 var wheel_input := 0.0
 var driving := false
 var player: CharacterBody3D
+var wheel_pos := {}
 
 #camera
 var locked := true
@@ -22,6 +23,10 @@ var locked := true
 @onready var exit_ray: RayCast3D = $Cab/ExitMarker/ExitRay
 @onready var load_zone: Area3D = $LoadZone
 
+func _enter_tree() -> void:
+	for wheel in wheel_pos:
+		wheel.transform = wheel_pos[wheel]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if get_tree().get_first_node_in_group("player") == null: # for testing purposes
@@ -31,6 +36,10 @@ func _ready() -> void:
 	else:
 		player = get_tree().get_first_node_in_group("player")
 	can_sleep = false
+	for child in get_children():
+		if child is VehicleWheel3D:
+			wheel_pos[child] = child.transform
+			print(child.name, " ", child.position)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if not driving:

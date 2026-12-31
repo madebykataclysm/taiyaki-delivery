@@ -2,6 +2,7 @@ extends Node3D
 
 var player: CharacterBody3D
 var scene_holder: Node3D
+var visited_scenes := {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,10 +15,16 @@ func _process(delta: float) -> void:
 
 func change_scene(path: String, spawn_name: String):
 	var current_scene: Node = scene_holder.get_child(0)
+	visited_scenes[current_scene.scene_file_path] = current_scene
 	scene_holder.remove_child(current_scene)
-	current_scene.queue_free()
 	
-	var new_scene: Node = load(path).instantiate()
+	var packed: PackedScene = load(path)
+	var new_scene: Node
+	if visited_scenes.has(packed.resource_path):
+		new_scene = visited_scenes[packed.resource_path]
+	else:
+		new_scene = packed.instantiate()
+	
 	scene_holder.add_child(new_scene)
 	
 	var marker: Marker3D = new_scene.find_child(spawn_name, true, false)
