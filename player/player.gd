@@ -3,22 +3,36 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-var locked = true
 @export var mouse_sens := 0.003
 @export var hold_strength := 10.0
+@export var acceleration := 20.0
+@export var friction := 25.0
+@export var bob_frequency := 2.0
+@export var bob_height := 0.04
+@export var tilt_angle := 1.5
+@export var tilt_speed := 8.0
+@export var drop_impact := 0.03
+@export var max_drop := 0.25
 
 @onready var head: Node3D = $Head
 @onready var camera: Node3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
 @onready var box = $"../Dialogue"
 @onready var prompt = $"../HUD/Interact"
-@onready var hold_marker = $HoldMarker 
+
+var locked = true
 var hold_item: RigidBody3D = null
 var hold_distance: float
+var bob_time := 0.0
+var camera_start_pos: Vector3
+var head_start_y: float
+var was_on_floor := true
 
 func _ready() -> void:
 	camera.make_current()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera_start_pos = camera.position
+	head_start_y = head.position.y
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("unlock_mouse"):
@@ -38,9 +52,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if box.visible:
 			box.advance()
-		#elif hold_item:
-		#	hold_item.drop()
-		#	hold_item = null
 		elif raycast.is_colliding():
 			var object = raycast.get_collider()
 			if object.has_method("interact") and (hold_item == null or object.is_in_group("door")):
@@ -82,14 +93,35 @@ func _physics_process(delta: float) -> void:
 		input_dir = Vector2.ZERO
 	
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+	var rate := acceleration if direction else friction
+	velocity.x = move_toward(velocity.x, direction.x * SPEED, rate * delta)
+	velocity.z = move_toward(velocity.z, direction.z * SPEED, rate * delta)
+
+	var fall_speed = -velocity.y
+	print(fall_speed)
 
 	move_and_slide()
+	
+	# landing
+	if is_on_floor() and !was_on_floor and fall_speed > 3.0:
+		head.position.y = head_start_y - minf(fall_speed * drop_impact, max_drop)
+	head.position.y = lerpf(head.position.y, head_start_y, 8.0 * delta)
+	was_on_floor = is_on_floor()
+	
+	# headbob
+	var horizontal_speed = Vector2(velocity.x, velocity.z).length()
+	if is_on_floor() and horizontal_speed > 0.5:
+		bob_time += horizontal_speed * delta
+		var offset = Vector3.ZERO
+		offset.x = sin(bob_time * bob_frequency * 0.5) * bob_height * 0.5
+		offset.y = sin(bob_time * bob_frequency) * bob_height
+		camera.position = camera_start_pos + offset
+	else:
+		camera.position = camera.position.lerp(camera_start_pos, 10.0 * delta)
+	
+	# tilt
+	var target_tilt := -input_dir.x * deg_to_rad(tilt_angle)
+	camera.rotation.z = lerp_angle(camera.rotation.z, target_tilt, tilt_speed * delta)
 	
 	for i in get_slide_collision_count():
 		var item := get_slide_collision(i)
@@ -110,13 +142,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			hold_item.linear_velocity = (to_target * hold_strength).limit_length(10.0)
 
-func pick_up(item: RigidBody3D):
-	hold_item = item
-	item.hold(hold_marker)
-
 func release():
 	hold_item.angular_damp = 0.0
-	hold_item.reparent(get_node("../SceneHolder").get_child(0))
 	raycast.remove_exception(hold_item)
 	hold_item.reparent(get_tree().get_first_node_in_group("scene").get_child(0))
 	hold_item = null

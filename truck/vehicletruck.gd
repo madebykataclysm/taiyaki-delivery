@@ -12,6 +12,7 @@ var wheel_input := 0.0
 var driving := false
 var player: CharacterBody3D
 var wheel_pos := {}
+var warning_enabled := false
 
 #camera
 var locked := true
@@ -22,6 +23,7 @@ var locked := true
 @onready var steering_wheel: MeshInstance3D = $Cab/WheelHolder/SteeringWheel
 @onready var exit_ray: RayCast3D = $Cab/ExitMarker/ExitRay
 @onready var load_zone: Area3D = $LoadZone
+@onready var warning = $"../../../HUD/Warning"
 
 func _enter_tree() -> void:
 	for wheel in wheel_pos:
@@ -51,6 +53,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var can_exit := linear_velocity.length() < 0.5 and global_transform.basis.y.y > 0.9
 		if exit_ray.is_colliding() and can_exit:
 			exit_truck(exit_ray.get_collision_point())
+		else:
+			show_warning()
 		return
 	
 	if event.is_action_pressed("unlock_mouse"):
@@ -115,3 +119,13 @@ func exit_truck(exit_pos: Vector3):
 
 func can_enter() -> bool:
 	return player != null and to_local(player.global_position).z > 1.25 and to_local(player.global_position).x > 1.0
+
+func show_warning() -> void:
+	if warning_enabled:
+		return
+	warning_enabled = true
+	warning.show()
+	await get_tree().create_timer(1.0).timeout
+	warning.hide()
+	await get_tree().create_timer(0.5).timeout
+	warning_enabled = false

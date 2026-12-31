@@ -261,6 +261,17 @@ mesh = SubResource("BoxMesh_x537r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
 shape = SubResource("ConvexPolygonShape3D_cfq0f")
 
+[node name="Ramp2" type="StaticBody3D" parent="." unique_id=444104749]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 16.38899, 2.1261191, -7.23142)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp2" unique_id=2043943254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
+mesh = SubResource("BoxMesh_x537r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp2" unique_id=673689097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975955, 0, 1.2228679e-07)
+shape = SubResource("ConvexPolygonShape3D_cfq0f")
+
 [node name="Truck" parent="." unique_id=1920486574 instance=ExtResource("5_b2d2y")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 8.447, 1, 0)
 
