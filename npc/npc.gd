@@ -2,6 +2,10 @@ extends StaticBody3D
 
 @onready var box: CanvasLayer
 @export var conversations: Array[Conversation]
+@export var delivery_npc := false
+#come back to this, add states for delivery stuff dialogue changes during a delivery and after
+#delivery.gd
+
 var current: int = 0
 
 # Called when the node enters the scene tree for the first time.

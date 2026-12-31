@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rvxeb0qfeu44"]
 
-[ext_resource type="Script" uid="uid://dvwtmeoq73fv0" path="res://delivery/package.gd" id="1_y5vkf"]
+[ext_resource type="Script" uid="uid://dag1s686kp1ek" path="res://delivery/package.gd" id="1_y5vkf"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u1u68"]
 

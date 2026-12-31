@@ -43,8 +43,10 @@ func _ready() -> void:
 		conversation.text = contact
 		conversation.icon = contacts[contact]["icon"]
 		conversation.expand_icon = true
-		conversation.custom_maximum_size = Vector2(300, 100)
+		conversation.custom_minimum_size = Vector2(300, 100)
 		conversation.add_theme_font_size_override("font_size", 32)
+		conversation.pressed.connect(open_chat.bind(contact))
+		ui.get_node("Messages/Contacts").add_child(conversation)
 		
 	show_page("Home")
 
@@ -52,3 +54,14 @@ func show_page(page: String):
 	for p in ["Home", "Messages", "Chat"]:
 		ui.get_node(p).hide()
 	ui.get_node(page).show()
+
+func open_chat(contact: String):
+	current_chat = contact
+	ui.get_node("Chat/Name").text = contact
+	ui.get_node("Chat/History").text = "\n\n".join(contacts[contact]["messages"])
+	show_page("Chat")
+
+func receive_text(contact: String, text: String):
+	contacts[contact]["messages"].append(text)
+	if current_chat == contact:
+		ui.get_node("Chat/History").text = "\n\n".join(contacts[contact]["messages"])

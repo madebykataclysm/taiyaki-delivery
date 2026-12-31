@@ -15,7 +15,7 @@ shading_mode = 0
 [sub_resource type="QuadMesh" id="QuadMesh_k24pf"]
 size = Vector2(0.072, 0.144)
 
-[node name="Phone" type="Node3D" unique_id=1543089382]
+[node name="Phone" type="Node3D" unique_id=1543089382 groups=["phone"]]
 script = ExtResource("1_j8hfs")
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=618299545]

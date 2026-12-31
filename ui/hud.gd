@@ -1,7 +1,12 @@
 extends CanvasLayer
 
 @onready var interact: RichTextLabel = $Interact
+@onready var warning: RichTextLabel = $Warning
 @onready var fade_black: ColorRect = $FadeBlack
+
+func _ready():
+	interact.hide()
+	warning.hide()
 
 func fade_to_black() -> void:
 	fade_black.mouse_filter = Control.MOUSE_FILTER_STOP

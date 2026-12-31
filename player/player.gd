@@ -57,7 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				raycast.add_exception(hold_item)
 				hold_item.reparent(get_tree().current_scene)
 				hold_item.freeze = false
-				hold_distance = camera.global_position.distance_to(raycast.get_collision_point())
+				hold_distance = maxf(camera.global_position.distance_to(raycast.get_collision_point()), 1.5)
 				hold_item.angular_damp = 5.0
 				print("grabbed")
 	

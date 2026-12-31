@@ -76,6 +76,20 @@ theme_override_font_sizes/normal_font_size = 30
 text = "'E' to Interact"
 fit_content = true
 
+[node name="Warning" type="RichTextLabel" parent="HUD" unique_id=1957367997]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 15.0
+offset_right = 100.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.8529336, 0, 0.24702203, 1)
+theme_override_font_sizes/normal_font_size = 30
+text = "Can't exit! Moving too fast"
+fit_content = true
+
 [node name="FadeBlack" type="ColorRect" parent="HUD" unique_id=1093571901]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
