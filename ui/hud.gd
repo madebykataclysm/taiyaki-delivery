@@ -1,12 +1,16 @@
 extends CanvasLayer
 
-@onready var interact = $Interact
+@onready var interact: RichTextLabel = $Interact
+@onready var fade_black: ColorRect = $FadeBlack
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	interact.hide()
+func fade_to_black() -> void:
+	fade_black.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tween = create_tween()
+	tween.tween_property(fade_black, "modulate:a", 1.0, 0.5) # 0.5 seconds
+	await tween.finished
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func fade_from_black() -> void:
+	var tween = create_tween()
+	tween.tween_property(fade_black, "modulate:a", 0.0, 0.5)
+	await tween.finished
+	fade_black.mouse_filter = Control.MOUSE_FILTER_IGNORE

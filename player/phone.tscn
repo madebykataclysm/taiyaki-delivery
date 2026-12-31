@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cou271t8g7np3"]
 
 [ext_resource type="Script" uid="uid://bjycd21djel8e" path="res://player/phone.gd" id="1_j8hfs"]
+[ext_resource type="PackedScene" uid="uid://dbtkcp0c2erki" path="res://player/phone_ui.tscn" id="2_m5nal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wiy7"]
 albedo_color = Color(0.3328807, 0.33288068, 0.33288068, 1)
@@ -8,8 +9,8 @@ albedo_color = Color(0.3328807, 0.33288068, 0.33288068, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_mjer4"]
 size = Vector3(0.08, 0.16, 0.01)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygjfp"]
-albedo_color = Color(1.347661e-06, 0.64407766, 0.90252674, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j8hfs"]
+shading_mode = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_k24pf"]
 size = Vector2(0.072, 0.144)
@@ -21,7 +22,12 @@ script = ExtResource("1_j8hfs")
 material_override = SubResource("StandardMaterial3D_1wiy7")
 mesh = SubResource("BoxMesh_mjer4")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1176666368]
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=1176666368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.006)
-material_override = SubResource("StandardMaterial3D_ygjfp")
+material_override = SubResource("StandardMaterial3D_j8hfs")
 mesh = SubResource("QuadMesh_k24pf")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=708805358]
+size = Vector2i(360, 720)
+
+[node name="UI" parent="SubViewport" unique_id=1206955522 instance=ExtResource("2_m5nal")]
