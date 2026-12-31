@@ -31,6 +31,7 @@ grabbable=""
 load_zone=""
 dialogue=""
 scene=""
+door=""
 
 [gui]
 

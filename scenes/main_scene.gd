@@ -21,5 +21,13 @@ func change_scene(path: String, spawn_name: String):
 	scene_holder.add_child(new_scene)
 	
 	var marker: Marker3D = new_scene.find_child(spawn_name, true, false)
+	
+	var package: RigidBody3D = player.hold_item
+		
 	player.global_position = marker.global_position
+	player.global_rotation.y = marker.global_rotation.y
 	player.velocity = Vector3.ZERO
+	if package != null:
+		package.global_position = player.camera.global_position - player.camera.global_transform.basis.z * player.hold_distance
+		package.linear_velocity = Vector3.ZERO
+		package.angular_velocity = Vector3.ZERO

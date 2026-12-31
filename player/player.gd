@@ -41,9 +41,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		#elif hold_item:
 		#	hold_item.drop()
 		#	hold_item = null
-		elif raycast.is_colliding() and hold_item == null:
+		elif raycast.is_colliding():
 			var object = raycast.get_collider()
-			if object.has_method("interact"):
+			if object.has_method("interact") and (hold_item == null or object.is_in_group("door")):
 				prompt.hide()
 				object.interact()
 	
@@ -54,6 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var object = raycast.get_collider()
 			if object.is_in_group("grabbable"):
 				hold_item = object
+				raycast.add_exception(hold_item)
 				hold_item.reparent(get_tree().current_scene)
 				hold_item.freeze = false
 				hold_distance = camera.global_position.distance_to(raycast.get_collision_point())
@@ -96,9 +97,10 @@ func _physics_process(delta: float) -> void:
 			release()
 	
 	var target = raycast.get_collider()
-	prompt.visible = hold_item == null and not box.visible and target != null and target.has_method("interact")
-	if target != null and target.has_method("can_enter"):
-		prompt.visible = prompt.visible and target.can_enter()
+	var usable = target != null and target.has_method("interact") and (hold_item == null or target.is_in_group("door"))
+	if usable and target.has_method("can_enter"):
+		usable = target.can_enter()
+	prompt.visible = usable and not box.visible
 	
 	if hold_item != null:
 		var target_point = camera.global_position + -camera.global_transform.basis.z * hold_distance
@@ -114,5 +116,8 @@ func pick_up(item: RigidBody3D):
 
 func release():
 	hold_item.angular_damp = 0.0
+	hold_item.reparent(get_node("../SceneHolder").get_child(0))
+	raycast.remove_exception(hold_item)
+	hold_item.reparent(get_tree().get_first_node_in_group("scene").get_child(0))
 	hold_item = null
 	print("released")

@@ -8,7 +8,7 @@ size = Vector3(0.2, 2.5, 1.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_c2lpt"]
 size = Vector3(0.2, 2.5, 1.5)
 
-[node name="Door" type="StaticBody3D" unique_id=1578826599]
+[node name="Door" type="StaticBody3D" unique_id=1578826599 groups=["door"]]
 script = ExtResource("1_hpvv5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1278833081]

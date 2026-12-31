@@ -43,4 +43,4 @@ target = "uid://d3wsdqg5jhdp3"
 spawn_name = "FromDoor"
 
 [node name="FromYard" type="Marker3D" parent="." unique_id=15699329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.027, 0.5, -0.002)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.027, 0.5, -0.002)
