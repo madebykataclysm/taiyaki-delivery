@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://blam0q5wbloir"]
+
+[ext_resource type="Script" uid="uid://dvwtmeoq73fv0" path="res://delivery/package.gd" id="1_y5vkf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u1u68"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x537r"]
+
+[node name="Package" type="RigidBody3D" unique_id=1850924153 groups=["grabbable"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_y5vkf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1748029732]
+mesh = SubResource("BoxMesh_u1u68")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1666365619]
+shape = SubResource("BoxShape3D_x537r")

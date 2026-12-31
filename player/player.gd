@@ -17,6 +17,7 @@ var hold_item: RigidBody3D = null
 var hold_distance: float
 
 func _ready() -> void:
+	camera.make_current()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cwsnilayiodf3"]
+
+[ext_resource type="Script" uid="uid://vvmaiyfkng4t" path="res://scenes/door.gd" id="1_hpvv5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k5l1o"]
+size = Vector3(0.2, 2.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c2lpt"]
+size = Vector3(0.2, 2.5, 1.5)
+
+[node name="Door" type="StaticBody3D" unique_id=1578826599]
+script = ExtResource("1_hpvv5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1278833081]
+mesh = SubResource("BoxMesh_k5l1o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2138760872]
+shape = SubResource("BoxShape3D_c2lpt")

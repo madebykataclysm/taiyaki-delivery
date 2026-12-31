@@ -29,6 +29,8 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 player=""
 grabbable=""
 load_zone=""
+dialogue=""
+scene=""
 
 [gui]
 

@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://sm5n7mchkbjb"]
+
+[ext_resource type="Script" uid="uid://cruvrgbgnsvbi" path="res://truck/vehicletruck.gd" id="1_8ivgs"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o3jky"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_kp0ql"]
+inner_radius = 0.437
+outer_radius = 0.27
+
+[sub_resource type="BoxMesh" id="BoxMesh_08o8g"]
+size = Vector3(0.5783203, 0.03, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cfq0f"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pjux3"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3jky"]
+size = Vector3(2.5, 0.15, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kp0ql"]
+size = Vector3(2.5, 0.15, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0cxu4"]
+size = Vector3(0.15, 2.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xnxdc"]
+size = Vector3(0.15, 2.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfq0f"]
+size = Vector3(2.2, 2.2, 4.99)
+
+[node name="Truck" type="VehicleBody3D" unique_id=1920486574]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+collision_layer = 3
+mass = 2000.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.5, 0)
+script = ExtResource("1_8ivgs")
+
+[node name="FrontLeft" type="VehicleWheel3D" parent="." unique_id=631474610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 2.5)
+use_as_steering = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontLeft" unique_id=1310926584]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="FrontRight" type="VehicleWheel3D" parent="." unique_id=685620823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, 2.5)
+use_as_steering = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontRight" unique_id=4141252]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="BackLeft" type="VehicleWheel3D" parent="." unique_id=802796352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -2.5)
+use_as_traction = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackLeft" unique_id=1963036693]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="BackRight" type="VehicleWheel3D" parent="." unique_id=227967353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -2.5)
+use_as_traction = true
+wheel_radius = 0.6
+wheel_rest_length = 0.3
+suspension_stiffness = 35.0
+suspension_max_force = 15000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackRight" unique_id=522755072]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o3jky")
+
+[node name="Cab" type="Node3D" parent="." unique_id=1017606584]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="TruckHead" type="Node3D" parent="Cab" unique_id=82913558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.3, -3.5)
+
+[node name="TruckCam" type="Camera3D" parent="Cab/TruckHead" unique_id=2101044547]
+
+[node name="WheelHolder" type="Node3D" parent="Cab" unique_id=1102652421]
+transform = Transform3D(1, 0, 0, 0, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, -0.6, 1.85, -4.1)
+
+[node name="SteeringWheel" type="MeshInstance3D" parent="Cab/WheelHolder" unique_id=1094155536]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_kp0ql")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cab/WheelHolder/SteeringWheel" unique_id=1122406087]
+mesh = SubResource("BoxMesh_08o8g")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cab/WheelHolder/SteeringWheel" unique_id=1735287815]
+transform = Transform3D(-2.5852655e-08, 0, -1, 5.9604645e-08, 1, -8.881784e-16, 0.59143984, 0, -4.371139e-08, 0, 0.004200697, 0.15152574)
+mesh = SubResource("BoxMesh_08o8g")
+
+[node name="ExitMarker" type="Marker3D" parent="Cab" unique_id=1640357868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.5, -2.5)
+
+[node name="ExitRay" type="RayCast3D" parent="Cab/ExitMarker" unique_id=292430325]
+target_position = Vector3(0, -4, 0)
+
+[node name="Front" type="MeshInstance3D" parent="." unique_id=1842839925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 2.5)
+mesh = SubResource("BoxMesh_cfq0f")
+
+[node name="FrontCollision" type="CollisionShape3D" parent="." unique_id=437686351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 2.5)
+shape = SubResource("BoxShape3D_pjux3")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=595251034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -1.25)
+mesh = SubResource("BoxMesh_o3jky")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="." unique_id=533506468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57500005, -1.25)
+shape = SubResource("BoxShape3D_kp0ql")
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=981381571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.925, -1.25)
+mesh = SubResource("BoxMesh_o3jky")
+
+[node name="RoofCollision" type="CollisionShape3D" parent="." unique_id=293103560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.925, -1.25)
+shape = SubResource("BoxShape3D_kp0ql")
+
+[node name="LeftWall" type="MeshInstance3D" parent="." unique_id=1252852218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.75, -1.25)
+mesh = SubResource("BoxMesh_0cxu4")
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="." unique_id=1866120993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.75, -1.25)
+shape = SubResource("BoxShape3D_xnxdc")
+
+[node name="RightWall" type="MeshInstance3D" parent="." unique_id=2009549182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 1.75, -1.25)
+mesh = SubResource("BoxMesh_0cxu4")
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="." unique_id=826364154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 1.75, -1.25)
+shape = SubResource("BoxShape3D_xnxdc")
+
+[node name="LoadZone" type="Area3D" parent="." unique_id=1452299113 groups=["load_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -1.25)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoadZone" unique_id=1546059985]
+shape = SubResource("BoxShape3D_cfq0f")

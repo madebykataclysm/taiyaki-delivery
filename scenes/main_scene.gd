@@ -1,0 +1,25 @@
+extends Node3D
+
+var player: CharacterBody3D
+var scene_holder: Node3D
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	scene_holder = get_tree().get_first_node_in_group("scene")
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func change_scene(path: String, spawn_name: String):
+	var current_scene: Node = scene_holder.get_child(0)
+	scene_holder.remove_child(current_scene)
+	current_scene.queue_free()
+	
+	var new_scene: Node = load(path).instantiate()
+	scene_holder.add_child(new_scene)
+	
+	var marker: Marker3D = new_scene.find_child(spawn_name, true, false)
+	player.global_position = marker.global_position
+	player.velocity = Vector3.ZERO

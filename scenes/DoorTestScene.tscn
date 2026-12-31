@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dgeuna8aeyx8w"]
+
+[ext_resource type="PackedScene" uid="uid://cwsnilayiodf3" path="res://scenes/door.tscn" id="1_c5h5m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ft1e8"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ogtye"]
+sky_material = SubResource("ProceduralSkyMaterial_ft1e8")
+
+[sub_resource type="Environment" id="Environment_kvdin"]
+background_mode = 2
+sky = SubResource("Sky_ogtye")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_wb7wa"]
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nv0hq"]
+size = Vector3(1000, 1, 1000)
+
+[node name="Node3D" type="Node3D" unique_id=190195541]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=774063165]
+environment = SubResource("Environment_kvdin")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1937551467]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Baseplate" type="StaticBody3D" parent="." unique_id=1681644060]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Baseplate" unique_id=546713852]
+mesh = SubResource("BoxMesh_wb7wa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Baseplate" unique_id=456836216]
+shape = SubResource("BoxShape3D_nv0hq")
+
+[node name="Door" parent="." unique_id=1578826599 instance=ExtResource("1_c5h5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+target = "uid://d3wsdqg5jhdp3"
+spawn_name = "FromDoor"
+
+[node name="FromYard" type="Marker3D" parent="." unique_id=15699329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.027, 0.5, -0.002)
