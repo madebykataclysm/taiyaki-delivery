@@ -24,9 +24,12 @@ var locked = true
 var hold_item: RigidBody3D = null
 var hold_distance: float
 var bob_time := 0.0
+var breath := 0.0
 var camera_start_pos: Vector3
 var head_start_y: float
 var was_on_floor := true
+var drop := 0.0
+var drop_angle := 0.0
 
 func _ready() -> void:
 	camera.make_current()
@@ -70,7 +73,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				hold_item.freeze = false
 				hold_distance = maxf(camera.global_position.distance_to(raycast.get_collision_point()), 1.5)
 				hold_item.angular_damp = 5.0
-				print("grabbed")
 	
 	if event.is_action_released("grab"):
 		if hold_item != null:
@@ -98,14 +100,17 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, direction.z * SPEED, rate * delta)
 
 	var fall_speed = -velocity.y
-	print(fall_speed)
 
 	move_and_slide()
 	
 	# landing
 	if is_on_floor() and !was_on_floor and fall_speed > 3.0:
-		head.position.y = head_start_y - minf(fall_speed * drop_impact, max_drop)
-	head.position.y = lerpf(head.position.y, head_start_y, 8.0 * delta)
+		drop = minf(fall_speed * drop_impact, max_drop)
+		drop_angle = deg_to_rad(minf(fall_speed * tilt_angle, 12.0))
+	drop = lerpf(drop, 0.0, 5.0 * delta)
+	drop_angle = lerpf(drop_angle, 0.0, 5.0 * delta)
+	head.position.y = lerpf(head.position.y, head_start_y - drop, 7.0 * delta)
+	camera.rotation.x = lerp_angle(camera.rotation.x, -drop_angle, 7.0 * delta)
 	was_on_floor = is_on_floor()
 	
 	# headbob
@@ -117,7 +122,11 @@ func _physics_process(delta: float) -> void:
 		offset.y = sin(bob_time * bob_frequency) * bob_height
 		camera.position = camera_start_pos + offset
 	else:
-		camera.position = camera.position.lerp(camera_start_pos, 10.0 * delta)
+		# breathing
+		breath += delta
+		var breath_offset = Vector3.ZERO
+		breath_offset.y = sin(breath * 1.5) * 0.03
+		camera.position = camera.position.lerp(camera_start_pos + breath_offset, 10.0 * delta)
 	
 	# tilt
 	var target_tilt := -input_dir.x * deg_to_rad(tilt_angle)
@@ -147,4 +156,3 @@ func release():
 	raycast.remove_exception(hold_item)
 	hold_item.reparent(get_tree().get_first_node_in_group("scene").get_child(0))
 	hold_item = null
-	print("released")

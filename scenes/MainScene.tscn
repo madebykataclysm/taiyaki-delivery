@@ -15,8 +15,7 @@ script = ExtResource("1_k24pf")
 
 [node name="Player" parent="." unique_id=774326875 instance=ExtResource("1_ygjfp")]
 collision_mask = 7
-drop_impact = 1.0
-max_drop = 1.0
+drop_impact = 0.06
 
 [node name="Dialogue" type="CanvasLayer" parent="." unique_id=1700064233 groups=["dialogue"]]
 script = ExtResource("6_x537r")
@@ -91,6 +90,20 @@ theme_override_colors/default_color = Color(0.8529336, 0, 0.24702203, 1)
 theme_override_font_sizes/normal_font_size = 30
 text = "Can't exit! Moving too fast"
 fit_content = true
+
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=673900160]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="FadeBlack" type="ColorRect" parent="HUD" unique_id=1093571901]
 modulate = Color(1, 1, 1, 0)

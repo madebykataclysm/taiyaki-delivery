@@ -20,7 +20,7 @@ var locked := true
 
 @onready var head: Node3D = $Cab/TruckHead
 @onready var camera: Camera3D = $Cab/TruckHead/TruckCam
-@onready var steering_wheel: MeshInstance3D = $Cab/WheelHolder/SteeringWheel
+@onready var steering_wheel: Node3D = $Cab/WheelHolder/SteeringWheel
 @onready var exit_ray: RayCast3D = $Cab/ExitMarker/ExitRay
 @onready var load_zone: Area3D = $LoadZone
 @onready var warning = $"../../../HUD/Warning"
@@ -104,6 +104,10 @@ func interact():
 		if item.is_in_group("grabbable"):
 			item.freeze = true
 			item.reparent(load_zone)
+			item.rotation = item.rotation.snappedf(deg_to_rad(180.0))
+			item.position.x = clampf(item.position.x, -0.75, 0.75)
+			item.position.z = clampf(item.position.z, -2.1, 2.1)
+			item.position.y += 0.1
 	
 	driving = true
 	player.hide()
