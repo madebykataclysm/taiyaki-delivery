@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cfnddrwtux4tj" path="res://dialogue/choice.gd" id="3_cwqq2"]
 [ext_resource type="Script" uid="uid://dw3y2l76islme" path="res://dialogue/line.gd" id="4_tycr4"]
 [ext_resource type="PackedScene" uid="uid://sm5n7mchkbjb" path="res://scenes/truck.tscn" id="5_b2d2y"]
-[ext_resource type="Script" uid="uid://cruvrgbgnsvbi" path="res://truck/vehicletruck.gd" id="5_cwqq2"]
 [ext_resource type="PackedScene" uid="uid://blam0q5wbloir" path="res://scenes/package.tscn" id="6_ediif"]
 [ext_resource type="Script" uid="uid://ycj1ucnxqevs" path="res://delivery/drop_zone.gd" id="7_wrkux"]
 [ext_resource type="PackedScene" uid="uid://cwsnilayiodf3" path="res://scenes/door.tscn" id="8_oye8j"]
@@ -144,7 +143,7 @@ size = Vector3(0.15, 2.2, 5)
 size = Vector3(0.15, 2.2, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cfq0f"]
-size = Vector3(2.1161346, 2.7538147, 5.701042)
+size = Vector3(2.2, 2.2, 4.99)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pjux3"]
 size = Vector3(5, 0.125, 5)
@@ -312,7 +311,6 @@ collision_layer = 3
 mass = 2000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, -0.5, 0)
-script = ExtResource("5_cwqq2")
 
 [node name="FrontLeft" type="VehicleWheel3D" parent="Truck" unique_id=631474610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 2.5)
@@ -478,5 +476,5 @@ spawn_name = "FromYard"
 [node name="FromDoor" type="Marker3D" parent="." unique_id=1532050162]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.711, 0.5, 4.037)
 
-[node name="Truck2" parent="." unique_id=1700190503 instance=ExtResource("5_b2d2y")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.0194871, 6.0015535)
+[node name="Truck2" parent="." unique_id=408289519 instance=ExtResource("5_b2d2y")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.874, 0.6, 0.652)

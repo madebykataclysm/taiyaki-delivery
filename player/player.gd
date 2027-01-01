@@ -140,7 +140,7 @@ func _physics_process(delta: float) -> void:
 	var target = raycast.get_collider()
 	var usable = target != null and target.has_method("interact") and (hold_item == null or target.is_in_group("door"))
 	if usable and target.has_method("can_enter"):
-		usable = target.can_enter()
+		usable = target.can_enter() or target.at_cargo_door()
 	prompt.visible = usable and not box.visible
 	
 	if hold_item != null:

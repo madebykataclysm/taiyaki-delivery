@@ -13,6 +13,9 @@ var driving := false
 var player: CharacterBody3D
 var wheel_pos := {}
 var warning_enabled := false
+var cargo_door_scale: float
+var cargo_door_open := false
+var cargo_door_tween: Tween
 
 #camera
 var locked := true
@@ -24,6 +27,8 @@ var locked := true
 @onready var exit_ray: RayCast3D = $Cab/ExitMarker/ExitRay
 @onready var load_zone: Area3D = $LoadZone
 @onready var warning = $"../../../HUD/Warning"
+@onready var cargo_door: MeshInstance3D = $truck2/CargoDoor
+@onready var cargo_door_collision: CollisionShape3D = $CargoDoorCollision
 
 func _enter_tree() -> void:
 	for wheel in wheel_pos:
@@ -37,11 +42,11 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		player = get_tree().get_first_node_in_group("player")
+	cargo_door_scale = cargo_door.scale.y
 	can_sleep = false
 	for child in get_children():
 		if child is VehicleWheel3D:
 			wheel_pos[child] = child.transform
-			print(child.name, " ", child.position)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if not driving:
@@ -97,6 +102,12 @@ func _physics_process(delta: float) -> void:
 	steering_wheel.rotation.y = wheel_input * deg_to_rad(135.0)
 
 func interact():
+	if at_cargo_door():
+		if cargo_door_tween and cargo_door_tween.is_running():
+			return
+		interact_cargo_door()
+		return
+	
 	if not can_enter():
 		return
 	
@@ -104,17 +115,18 @@ func interact():
 		if item.is_in_group("grabbable"):
 			item.freeze = true
 			item.reparent(load_zone)
-			item.rotation = item.rotation.snappedf(deg_to_rad(180.0))
-			item.position.x = clampf(item.position.x, -0.75, 0.75)
-			item.position.z = clampf(item.position.z, -2.1, 2.1)
+			item.rotation = item.rotation.snappedf(deg_to_rad(90.0))
+			item.position.x = clampf(item.position.x, -0.7, 0.7)
+			item.position.z = clampf(item.position.z, -2.4, 2.4)
 			item.position.y += 0.1
+			item.move_and_collide(-global_transform.basis.y * 3.0)
 	
 	driving = true
 	player.hide()
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	camera.make_current()
 
-func exit_truck(exit_pos: Vector3):
+func exit_truck(exit_pos: Vector3) -> void:
 	driving = false
 	player.global_position = exit_pos
 	player.process_mode = Node.PROCESS_MODE_INHERIT
@@ -122,7 +134,7 @@ func exit_truck(exit_pos: Vector3):
 	player.get_node("Head/Camera3D").make_current()
 
 func can_enter() -> bool:
-	return player != null and to_local(player.global_position).z > 1.25 and to_local(player.global_position).x > 1.0
+	return player != null and to_local(player.global_position).z > 2.0 and to_local(player.global_position).x > 1.0
 
 func show_warning() -> void:
 	if warning_enabled:
@@ -133,3 +145,16 @@ func show_warning() -> void:
 	warning.hide()
 	await get_tree().create_timer(0.5).timeout
 	warning_enabled = false
+
+func at_cargo_door() -> bool:
+	return player != null and to_local(player.global_position).z < -3.9 and to_local(player.global_position).x > -1.3 and to_local(player.global_position).x < 1.3
+
+func interact_cargo_door() -> void:
+	cargo_door_open = !cargo_door_open
+	cargo_door_collision.disabled = cargo_door_open
+	if cargo_door_tween:
+		cargo_door_tween.kill()
+	cargo_door_tween = create_tween()
+	var open_amount := 0.08 if cargo_door_open else 1.0
+	var target_scale := open_amount * cargo_door_scale
+	cargo_door_tween.tween_property(cargo_door, "scale:y", target_scale, 0.8)
