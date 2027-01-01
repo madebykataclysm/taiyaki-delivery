@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cou271t8g7np3"]
 
 [ext_resource type="Script" uid="uid://bjycd21djel8e" path="res://player/phone.gd" id="1_j8hfs"]
+[ext_resource type="PackedScene" uid="uid://d1gn1bb80o3yj" path="res://assets/phone.glb" id="2_clxrj"]
 [ext_resource type="PackedScene" uid="uid://dbtkcp0c2erki" path="res://player/phone_ui.tscn" id="2_m5nal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wiy7"]
@@ -31,3 +32,6 @@ mesh = SubResource("QuadMesh_k24pf")
 size = Vector2i(360, 720)
 
 [node name="UI" parent="SubViewport" unique_id=1206955522 instance=ExtResource("2_m5nal")]
+
+[node name="phone" parent="." unique_id=1335682624 instance=ExtResource("2_clxrj")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)

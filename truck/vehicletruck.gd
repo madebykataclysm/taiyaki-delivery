@@ -16,6 +16,9 @@ var warning_enabled := false
 var cargo_door_scale: float
 var cargo_door_open := false
 var cargo_door_tween: Tween
+var stowed := Vector3(0, 0.35, -1.84)
+var out := Vector3(0, 0.35, -5.8)
+var down := Vector3(0, 0.02, -5.677)
 
 #camera
 var locked := true
@@ -29,6 +32,8 @@ var locked := true
 @onready var warning = $"../../../HUD/Warning"
 @onready var cargo_door: MeshInstance3D = $truck2/CargoDoor
 @onready var cargo_door_collision: CollisionShape3D = $CargoDoorCollision
+@onready var ramp: Node3D = $Ramp
+@onready var ramp_collision: CollisionShape3D = $RampCollision
 
 func _enter_tree() -> void:
 	for wheel in wheel_pos:
@@ -43,6 +48,7 @@ func _ready() -> void:
 	else:
 		player = get_tree().get_first_node_in_group("player")
 	cargo_door_scale = cargo_door.scale.y
+	ramp.position = stowed
 	can_sleep = false
 	for child in get_children():
 		if child is VehicleWheel3D:
@@ -134,7 +140,7 @@ func exit_truck(exit_pos: Vector3) -> void:
 	player.get_node("Head/Camera3D").make_current()
 
 func can_enter() -> bool:
-	return player != null and to_local(player.global_position).z > 2.0 and to_local(player.global_position).x > 1.0
+	return player != null and to_local(player.global_position).z > 2.0 and to_local(player.global_position).x > 1.0 and !cargo_door_open
 
 func show_warning() -> void:
 	if warning_enabled:
@@ -150,11 +156,20 @@ func at_cargo_door() -> bool:
 	return player != null and to_local(player.global_position).z < -3.9 and to_local(player.global_position).x > -1.3 and to_local(player.global_position).x < 1.3
 
 func interact_cargo_door() -> void:
-	cargo_door_open = !cargo_door_open
-	cargo_door_collision.disabled = cargo_door_open
 	if cargo_door_tween:
 		cargo_door_tween.kill()
+		
+	cargo_door_open = !cargo_door_open
+	cargo_door_collision.disabled = cargo_door_open
 	cargo_door_tween = create_tween()
-	var open_amount := 0.08 if cargo_door_open else 1.0
-	var target_scale := open_amount * cargo_door_scale
-	cargo_door_tween.tween_property(cargo_door, "scale:y", target_scale, 0.8)
+	
+	if cargo_door_open:
+		cargo_door_tween.tween_property(cargo_door, "scale:y", cargo_door_scale * 0.08, 0.8)
+		cargo_door_tween.tween_property(ramp, "position", out, 0.8)
+		cargo_door_tween.tween_property(ramp, "position", down, 0.5)
+		cargo_door_tween.parallel().tween_property(ramp, "rotation_degrees:x", -10.0, 0.5)
+	else:
+		cargo_door_tween.tween_property(ramp, "position", out, 0.5)
+		cargo_door_tween.parallel().tween_property(ramp, "rotation_degrees:x", 0, 0.5)
+		cargo_door_tween.tween_property(ramp, "position", stowed, 0.8)
+		cargo_door_tween.tween_property(cargo_door, "scale:y", cargo_door_scale, 0.8)
